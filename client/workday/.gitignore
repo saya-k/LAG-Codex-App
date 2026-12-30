@@ -1,0 +1,11 @@
+/portable/
+/pack/nsis-bundle/
+/pack/nsis.tar.gz
+/pack/OTM-Work-*
+/pack/fixture/
+/pack/trial-target/
+*.eml
+*.sqlite*
+*.jsonl
+*.exe
+*.log

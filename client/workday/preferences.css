@@ -1,0 +1,152 @@
+/* Keep the original settings-panel scrollport and native accordion cards.
+   The return control stays reachable even at high zoom. */
+:root[data-wd-font] { --wd-font: var(--ui-font); }
+/* Keep the existing title bar draggable everywhere except the logo. */
+.titlebar .app-title[role=button], #wdMini .app-title {
+  display: grid; place-items: center; width: 28px; height: 28px; flex: none;
+  cursor: pointer; -webkit-app-region: no-drag; border-radius: 7px;
+}
+.app-title[role=button]:focus-visible { outline: 1px solid var(--accent); }
+.app-title[role=button]:hover { background: rgba(var(--overlay-rgb),.08); }
+#wdMini, html.wd-mini body > :not(#wdMini) { display: none !important; }
+/* Acrylic/Accent is painted behind the whole HWND. DWM already clips it:
+   a second CSS mask (especially under zoom) exposes a pale crescent. */
+html.wd-mini.is-windows:not(.system-glass-disabled),
+html.wd-mini.is-windows:not(.system-glass-disabled) body { border-radius: 0; }
+html.wd-mini #wdMini {
+  display: flex !important; align-items: center; gap: 10px; width: 100%; height: 100%;
+  padding: 0 14px 0 11px; border-radius: inherit; border: none;
+  background: var(--glass); backdrop-filter: var(--glass-filter); color: var(--text);
+  -webkit-app-region: drag; font: 500 12.5px/1.45 var(--wd-font,system-ui);
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+html.wd-mini.system-glass-disabled #wdMini { backdrop-filter: none; }
+html.wd-mini.native-liquid-glass #wdMini { background: transparent; backdrop-filter: none; }
+html.wd-mini:is(.native-material-opaque,.native-reduced-transparency) #wdMini {
+  background: rgb(var(--glass-rgb)); backdrop-filter: none;
+}
+body:has(.shell.desktop-mode) #wdMini { -webkit-app-region: no-drag; }
+#wdMiniQuota { flex: none; font-weight: 650; color: var(--accent); }
+#wdMiniTitle {
+  flex: 1; min-width: 0; border-left: 1px solid var(--line-strong); padding-left: 10px;
+  text-overflow: ellipsis; overflow: hidden; -webkit-app-region: no-drag;
+}
+#wdMiniTime { font: 600 12px/1.3 ui-monospace,Consolas,monospace; color: var(--muted); }
+#wdMiniTime.running { color: var(--text); }
+#wdUpdateNote { overflow-wrap: anywhere; }
+#workdayPreferences { display: none; }
+#wdWelcome {
+  display: flex; flex: none; flex-wrap: wrap; gap: 5px; align-items: center;
+  padding: 8px 10px; -webkit-app-region: no-drag; color: var(--text); border: 1px solid var(--line);
+  background: rgba(var(--accent-rgb),.055); border-radius: 9px; font: 11.5px/1.45 var(--wd-font);
+}
+#wdWelcome span { width: 100%; }
+#wdWelcome button {
+  border: none; background: transparent; color: var(--accent); cursor: pointer;
+  padding: 2px 4px; font: 600 11.5px/1.4 var(--wd-font);
+}
+#wdWelcome button:last-child { color: var(--muted); }
+#wdWelcome button:hover { color: var(--text); }
+/* With no usage yet, the native renderer has no home-mode class. The first
+   run prompt must still be available before the user opens Codex. */
+#wdWelcome[hidden], .shell.settings-open #wdWelcome,
+.shell:has(#viewBackRow:not(.hidden)) #wdWelcome { display: none !important; }
+.shell.settings-open #workdayPreferences {
+  display: flex; align-items: center; gap: 8px; justify-content: space-between;
+  flex: none; min-width: 0; margin: -5px 0; -webkit-app-region: no-drag;
+}
+#workdayBack { flex: none; padding-left: 3px; color: var(--text); }
+#workdayBack:hover { color: var(--accent); }
+#wdSettingsMessage {
+  color: var(--muted); font-size: 10.5px; text-align: right;
+  overflow-wrap: anywhere; line-height: 1.3;
+}
+#wdSettingsMessage.error { color: var(--red); }
+#settingsPanel { align-content: start; min-height: 0; -webkit-app-region: no-drag; }
+#workdaySections { display: grid; min-width: 0; grid-auto-rows: max-content; }
+#workdaySections .settings-section-summary { font-size: 10.5px; max-width: min(44vw,150px); }
+#workdaySections .settings-section-heading { font-size: 12px; }
+#workdaySections .settings-note, #workdaySections .settings-item-desc {
+  font-size: 10.5px; line-height: 1.5; overflow-wrap: anywhere;
+  color: color-mix(in srgb,var(--muted) 72%,var(--text));
+}
+#workdaySections .settings-item { padding-block: 7px; }
+#workdaySections .settings-item-value { color: var(--muted); font-variant-numeric: tabular-nums; }
+#wdFonts .settings-font-controls { padding: 0; border: 0; }
+#wdDefaults { justify-content: flex-end; }
+#workdaySections .wd-setting-line {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+}
+.wd-setting-line .settings-note { flex: 1; min-width: 0; }
+#workdaySections .wd-module-row { display: grid; grid-template-columns: minmax(0,1fr) 24px 24px; gap: 5px; padding-block: 2px; }
+#wdModules label { gap: 6px; margin-right: 6px; }
+.wd-setting-button, .wd-move {
+  flex: none; background: rgba(var(--overlay-rgb),.045); border-radius: 7px;
+  color: var(--text); border: 1px solid var(--line-strong);
+  padding: 4px 8px; min-height: 25px; font-size: 11px; cursor: pointer;
+}
+.wd-move { padding: 0; font: 14px/1 var(--wd-font); }
+:is(.wd-setting-button,.wd-move):enabled:hover { color: var(--accent); border-color: currentColor; }
+:is(.wd-setting-button,.wd-move):focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+:is(.wd-setting-button,.wd-move):disabled { opacity: .42; cursor: default; }
+#wdOpenReport, #wdIntegration:enabled { color: var(--accent); }
+#wdFolder { overflow-wrap: anywhere; }
+.shell.settings-open .tabs { display: none !important; }
+/* On the collapsed page the user can still see the live dashboard, like
+   upstream. Opening any card gives it the available height. */
+.shell.settings-open:has(#workdaySections .expanded) :is(.total-panel,#fixedPeriodMessage,#homePanel,#viewBackRow,#breakdown,.footer) {
+  display: none !important;
+}
+@media (max-height: 490px) {
+  .shell.settings-open :is(.total-panel,#fixedPeriodMessage,#homePanel,#viewBackRow,#breakdown,.footer) { display: none !important; }
+}
+@media (max-width: 270px) {
+  #workdaySections .settings-section-toggle { padding-inline: 8px; gap: 4px; }
+  #workdaySections .settings-section-summary { max-width: 38vw; }
+  #workdaySections .settings-item { column-gap: 5px; }
+  #wdModules label { margin-right: 2px; }
+}
+
+/* The update card and notification share one release body and one live region. */
+#wdUpdateBadge {
+  flex: none; border-radius: 5px; padding: 2px 5px; letter-spacing: .03em;
+  font: 700 10px/1.2 var(--wd-font,system-ui); color: var(--accent);
+  background: rgba(var(--accent-rgb),.14);
+}
+#wdRelease, #wdReleaseSlot { min-width: 0; }
+#wdRelease { display: grid; gap: 9px; grid-template-columns: minmax(0,1fr); }
+#wdRelease [hidden] { display: none !important; }
+#wdRelease .wd-setting-line, .wd-update-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+#wdReleaseLabel { flex: 1; min-width: 0; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+#wdRequiredNote, #wdReleaseNotes, #wdUpdateNote {
+  margin: 0; overflow-wrap: anywhere; color: var(--muted); font: 11px/1.55 var(--wd-font,system-ui);
+}
+#wdRequiredNote { color: var(--text); }
+#wdReleaseNotes {
+  padding: 8px 10px; max-height: clamp(68px,21vh,180px); border-radius: 7px;
+  background: rgba(var(--overlay-rgb),.055); color: var(--text); overflow: auto;
+  white-space: pre-wrap; user-select: text; -webkit-user-select: text; scrollbar-width: thin;
+}
+#wdReleaseNotes:focus-visible { outline: 1px solid var(--accent); }
+#wdUpdateProgress { width: 100%; height: 5px; accent-color: var(--accent); }
+#wdUpdateNote.error { color: var(--red); }
+.wd-update-actions { justify-content: flex-end; }
+.wd-update-actions button { min-height: 28px; }
+#wdOpenRelease { margin-right: auto; color: var(--muted); border: 0; background: none; padding-inline: 1px; }
+#wdOpenRelease:enabled:hover { color: var(--accent); }
+#wdInstallUpdate {
+  background: var(--accent); color: rgb(var(--panel-rgb)); border-color: transparent;
+  font-weight: 650; padding-inline: 10px;
+}
+#wdInstallUpdate:enabled:hover { filter: brightness(1.09); }
+#wdUpdateDialog {
+  width: min(360px,calc(100vw - 22px)); max-width: none; max-height: calc(100vh - 24px);
+  padding: 15px; margin: auto; background: rgb(var(--panel-rgb)); color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: 12px; overflow-y: auto; scrollbar-width: thin;
+  box-shadow: 0 10px 32px #0003; -webkit-app-region: no-drag;
+}
+#wdUpdateDialog::backdrop { background: #060d1899; border-radius: 10px; }
+#wdUpdateTitle { margin: 0 0 12px; font: 650 15px/1.35 var(--wd-font,system-ui); outline: none; }
+#wdUpdateDialog #wdReleaseNotes { max-height: clamp(68px,35vh,260px); }

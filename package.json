@@ -1,0 +1,42 @@
+{
+  "name": "lag-codex",
+  "private": true,
+  "description": "LAG Codex: local Codex usage by project and conversation, quota tracking and editable daily Word reports for Windows and macOS.",
+  "author": "saya-k",
+  "homepage": "https://github.com/saya-k/LAG-Codex",
+  "bugs": {
+    "url": "https://github.com/saya-k/LAG-Codex/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "hub": "node hub/server.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "lint": "eslint .",
+    "check:upstream": "node scripts/check-upstream.js",
+    "upstream:status": "node scripts/upstream-status.js",
+    "upstream:update": "node scripts/update-upstream.js",
+    "upstream:impact": "node scripts/upstream-impact.js",
+    "smoke:hub": "node scripts/smoke-hub.js",
+    "build:image": "node scripts/build-hub-image.js",
+    "build:client": "node packaging/build-client.js",
+    "verify": "npm run check:upstream && npm run lint && npm test"
+  },
+  "dependencies": {
+    "dotenv": "17.4.2",
+    "pg": "8.23.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.8",
+    "@eslint/compat": "2.1.0",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.8.0",
+    "globals": "17.9.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saya-k/LAG-Codex.git"
+  }
+}

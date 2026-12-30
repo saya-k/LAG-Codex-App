@@ -1,0 +1,134 @@
+name: Workday Mac test build
+
+# Do not publish from Actions. Only a deliberately marked push on the workday
+# branch (or an explicit dispatch) builds a test artifact for manual review.
+on:
+  push:
+    branches: [feature/codex-workday]
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner
+        type: choice
+        options: [macos-15-intel, macos-latest, macos-26-intel]
+        default: macos-latest
+      release_sha256:
+        description: Optional SHA256 of the published DMG to test instead of rebuilding
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.head_commit.message, 'Build-Workday-Mac: yes')
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
+    outputs:
+      dmg_sha: ${{ steps.image.outputs.sha }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify workday on macOS
+        working-directory: client/workday
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --no-warnings --test tests/*.test.cjs
+      - name: Extract the pinned LAG icon without running the old installer
+        if: ${{ !inputs.release_sha256 }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=workday-v0.63.1-work.7
+          cd "$RUNNER_TEMP"
+          for try in {1..12}; do
+            if gh release download "$tag" -R "$GITHUB_REPOSITORY" -p 'LAG-Codex-Setup.exe' --clobber; then
+              break
+            fi
+            sleep 10
+          done
+          echo '66511f05fc257c3397601a0fef29b95d723e82f94f1dd7d88f3115fd285b01e3  LAG-Codex-Setup.exe' | shasum -a 256 -c -
+          node "$GITHUB_WORKSPACE/client/workday/pack/read-icon.cjs" LAG-Codex-Setup.exe icon.png
+          echo '75581b7484f753cda4c2e885818d3d04dc0a2998cf6a04718feb97eb1577dbcf  icon.png' | shasum -a 256 -c -
+      - name: Package, verify both architectures and run the isolated app
+        if: ${{ !inputs.release_sha256 }}
+        env:
+          WORKDAY_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: node client/workday/pack/mac.cjs "$RUNNER_TEMP/product" "$RUNNER_TEMP/icon.png" --smoke
+      - name: Download and check the exact published installer
+        if: ${{ inputs.release_sha256 != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ inputs.release_sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          tag="workday-v$(node -p "require('./client/workday/package.json').version")"
+          cd "$RUNNER_TEMP"
+          dmg=LAG-Codex-macOS-universal.dmg
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p "$dmg"
+          echo "$EXPECTED  $dmg" | shasum -a 256 -c -
+          shasum -a 256 "$dmg"
+      - name: Launch the downloaded DMG application on the hosted Mac
+        if: ${{ inputs.release_sha256 != '' }}
+        env:
+          WORKDAY_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: node client/workday/pack/mac.cjs --verify-dmg "$RUNNER_TEMP/LAG-Codex-macOS-universal.dmg"
+      - name: Record the exact image that passed the launch test
+        if: ${{ !inputs.release_sha256 }}
+        id: image
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/product"
+          test -s verified.txt
+          echo "sha=$(shasum -a 256 LAG-Codex-macOS-universal.dmg | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.release_sha256 }}
+        with:
+          name: workday-mac-universal
+          path: ${{ runner.temp }}/product/LAG-Codex-macOS-universal.dmg
+          if-no-files-found: error
+          retention-days: 5
+          compression-level: 0
+
+  other-arch:
+    name: Verify the same DMG on the other Mac architecture
+    needs: mac
+    if: ${{ !inputs.release_sha256 }}
+    runs-on: ${{ (inputs.runner == 'macos-latest' || !inputs.runner) && 'macos-26-intel' || 'macos-latest' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify workday on macOS
+        working-directory: client/workday
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --no-warnings --test tests/*.test.cjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: workday-mac-universal
+          path: ${{ runner.temp }}/same-image
+      - name: Verify the digest, mount the image and launch the unmodified app
+        env:
+          EXPECTED: ${{ needs.mac.outputs.dmg_sha }}
+          WORKDAY_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          dmg="$RUNNER_TEMP/same-image/LAG-Codex-macOS-universal.dmg"
+          echo "$EXPECTED  $dmg" | shasum -a 256 -c -
+          shasum -a 256 "$dmg"
+          node client/workday/pack/mac.cjs --verify-dmg "$dmg"
