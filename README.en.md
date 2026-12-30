@@ -14,9 +14,9 @@
 
 Find the project or conversation that used the most tokens today, check your last recorded quota and reset time, or compare models and reasoning effort. For longer trends, switch to the 7-day or 30-day view. Review your daily work and export an editable Word report.
 
-This repository hosts the desktop source and installers. In-app updates and [earlier releases](https://github.com/saya-k/LAG-Codex/releases) remain on the original channel. Existing installations need no changes.
+> **On work.14 or earlier?** Quit LAG Codex and install work.15 or newer once using the links above. You can leave Codex running.
 
-If the links above are unavailable, get the latest build from the original channel: [Windows](https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-Setup.exe) · [macOS](https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-macOS-universal.dmg)
+> From work.15 onward, in-app updates use this public repository without a GitHub login. Reinstalling work.14 will not switch update channels.
 
 ## Install and try it
 

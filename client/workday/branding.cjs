@@ -17,7 +17,7 @@ function edit(text, from, replacement, until) {
 
 function main(text) {
   text = edit(text, "parsed.pathname.startsWith('/Javis603/token-monitor')",
-    "(parsed.pathname === '/saya-k/LAG-Codex' || parsed.pathname.startsWith('/saya-k/LAG-Codex/'))");
+    "(parsed.pathname === '/saya-k/LAG-Codex-App' || parsed.pathname.startsWith('/saya-k/LAG-Codex-App/'))");
   text = edit(text, 'Token Monitor could not safely access credentials.json',
     'LAG Codex could not safely access credentials.json');
   // The packaged upstream Windows build otherwise inherits its exe resource.
@@ -68,7 +68,7 @@ function html(text) {
 
 function renderer(text) {
   text = edit(text, "const TOKEN_MONITOR_REPOSITORY_URL = 'https://github.com/Javis603/token-monitor';",
-    "const TOKEN_MONITOR_REPOSITORY_URL = 'https://github.com/saya-k/LAG-Codex';");
+    "const TOKEN_MONITOR_REPOSITORY_URL = 'https://github.com/saya-k/LAG-Codex-App';");
   // Unclassified models belong to the local Codex collector. Do not use
   // the upstream product's sigma as a second brand for these rows.
   text = edit(text, "iconClass: 'row-icon-token-monitor'", "iconClass: 'row-icon-codex'");

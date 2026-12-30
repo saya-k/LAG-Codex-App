@@ -15,13 +15,21 @@ test('Windows package, shortcuts and publisher use LAG Codex',()=>{
   assert.ok(installer.includes('!define ENTRY "LAG Codex.exe"'));
   assert.ok(installer.includes('"Publisher" "saya-k"'));
   assert.ok(installer.includes('"CompanyName" "saya-k"'));
-  assert.ok(installer.includes('VIProductVersion "0.63.1.14"'));
+  const version=require('../package.json').version;
+  const pe=version.replace('-work.','.');
+  assert.ok(installer.includes('VIProductVersion "'+pe+'"'));
+  assert.ok(installer.includes('"FileVersion" "'+pe+'"'));
+  assert.ok(installer.includes('"ProductVersion" "'+version+'"'));
+  assert.ok(installer.includes('"DisplayVersion" "'+version+'"'));
+  assert.ok(build.includes("Version='"+version+"'"));
+  assert.ok(read('../stage.cjs').includes("'--set-file-version','"+pe+"','--set-product-version','"+pe+"'"));
+  assert.ok(read('mac.cjs').includes("buildVersion:'"+pe+"'"));
   assert.ok(build.includes('!define MUI_ICON') && build.includes('!define MUI_UNICON'));
 });
 
 test('upgrades verify installed version, locked executable, exact Run command and shortcut ownership',()=>{
-  for(let i=1;i<=14;i++)assert.ok(installer.includes('StrCmp $2 "0.63.1-work.'+i+'"'));
-  for(const version of [8,9,10,11,12,13,14])assert.equal(installer.split('$UpgradeFrom != "0.63.1-work.'+version+'"').length,4);
+  for(let i=1;i<=15;i++)assert.ok(installer.includes('StrCmp $2 "0.63.1-work.'+i+'"'));
+  for(const version of [8,9,10,11,12,13,14,15])assert.equal(installer.split('$UpgradeFrom != "0.63.1-work.'+version+'"').length,4);
   assert.ok(installer.includes('!define LEGACY_ENTRY "Token Monitor Work.exe"'));
   assert.ok(installer.includes('CreateFileW(w "$INSTDIR\\$5"'));
   assert.ok(installer.includes('StrCmp $3 -1 busy'));

@@ -8,6 +8,8 @@ hub 與 Electron 用戶端打包（`X.Y.Z-corp.N`）的功能異動，新的在�
 
 ## 未發行
 
+- [LAG Codex 工作版 work.15](docs/workday.zh-TW.md) 改從公開倉庫 LAG-Codex-App 檢查、下載與驗證更新，保留原有簽章信任與安裝識別。work.14 及以前版本須先手動升級一次；Mac 建置改用公開倉庫的固定圖示來源。
+
 - [LAG Codex 工作版 work.14](docs/workday.zh-TW.md) 優先從固定網址取得簽章清單，減少 GitHub 匿名 API 請求。Windows 在使用者確認更新後，核對同一份安裝的檔案與登記，僅修正可辨識且落後的版本號，通過複核才下載。
 
 - [LAG Codex 工作版 work.13](docs/workday.zh-TW.md) 下載前先核對安裝目錄與版本，修正把多種檢查失敗誤報為目錄不可寫的問題。Windows 會重查暫時不一致的安裝登記；更新失敗時顯示階段代碼。macOS 發行流程改為在兩種架構上測試同一份 DMG。

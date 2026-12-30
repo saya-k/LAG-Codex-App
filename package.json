@@ -3,9 +3,9 @@
   "private": true,
   "description": "LAG Codex: local Codex usage by project and conversation, quota tracking and editable daily Word reports for Windows and macOS.",
   "author": "saya-k",
-  "homepage": "https://github.com/saya-k/LAG-Codex",
+  "homepage": "https://github.com/saya-k/LAG-Codex-App",
   "bugs": {
-    "url": "https://github.com/saya-k/LAG-Codex/issues"
+    "url": "https://github.com/saya-k/LAG-Codex-App/issues"
   },
   "license": "MIT",
   "engines": {
@@ -37,6 +37,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/saya-k/LAG-Codex.git"
+    "url": "https://github.com/saya-k/LAG-Codex-App.git"
   }
 }

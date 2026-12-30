@@ -34,7 +34,8 @@ test('pinned renderer keeps native limit/model modules, model drilldown and retu
   assert.doesNotMatch(translated,/Token Monitor/);
   assert.ok(translated.includes('退出 LAG Codex'));
   assert.ok(translated.includes('Quit LAG Codex'));
-  assert.ok(load('renderer/app.js').includes('https://github.com/saya-k/LAG-Codex'));
+  assert.ok(load('renderer/app.js').includes("const TOKEN_MONITOR_REPOSITORY_URL = 'https://github.com/saya-k/LAG-Codex-App';"));
+  assert.ok(load('main.js').includes("parsed.pathname === '/saya-k/LAG-Codex-App'"));
   assert.ok(fs.readFileSync(path.join(__dirname,'../report.html'),'utf8').includes('<title>工作日报 · LAG Codex</title>'));
   assert.match(html,/class="app-title"><img class="workday-logo"[^>]*><\/div>/);
   assert.doesNotMatch(html,/id="(liveDot|tokenRateReveal)"/);

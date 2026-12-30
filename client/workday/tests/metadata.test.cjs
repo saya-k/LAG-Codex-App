@@ -20,7 +20,7 @@ test('work edition keeps its installed identity but never inherits upstream auth
   assert.deepEqual(manifest.engines,original.engines);
   for(const m of [root,pkg,manifest]){
     assert.equal(m.author,'saya-k');
-    assert.equal(m.homepage,'https://github.com/saya-k/LAG-Codex');
+    assert.equal(m.homepage,'https://github.com/saya-k/LAG-Codex-App');
     assert.equal(m.bugs.url,m.homepage+'/issues');
     assert.equal(m.repository.url,m.homepage+'.git');
   }

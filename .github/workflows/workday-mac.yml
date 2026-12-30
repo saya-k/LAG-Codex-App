@@ -47,15 +47,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=workday-v0.63.1-work.7
+          tag=workday-v0.63.1-work.14
           cd "$RUNNER_TEMP"
           for try in {1..12}; do
-            if gh release download "$tag" -R "saya-k/LAG-Codex" -p 'LAG-Codex-Setup.exe' --clobber; then
+            if gh release download "$tag" -R "$GITHUB_REPOSITORY" -p 'LAG-Codex-Setup.exe' --clobber; then
               break
             fi
             sleep 10
           done
-          echo '66511f05fc257c3397601a0fef29b95d723e82f94f1dd7d88f3115fd285b01e3  LAG-Codex-Setup.exe' | shasum -a 256 -c -
+          echo '11f328cd15a177a36c5cc1cf18c3cdb5e1dc24aa9266cbc90389a61ee9d5349a  LAG-Codex-Setup.exe' | shasum -a 256 -c -
           node "$GITHUB_WORKSPACE/client/workday/pack/read-icon.cjs" LAG-Codex-Setup.exe icon.png
           echo '75581b7484f753cda4c2e885818d3d04dc0a2998cf6a04718feb97eb1577dbcf  icon.png' | shasum -a 256 -c -
       - name: Package, verify both architectures and run the isolated app

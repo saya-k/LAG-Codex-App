@@ -5,8 +5,8 @@
 const {createPublicKey,verify,createHash}=require('node:crypto');
 const fs=require('node:fs');
 const path=require('node:path');
-const repo='https://github.com/saya-k/LAG-Codex/releases/';
-const api='https://api.github.com/repos/saya-k/LAG-Codex/releases/latest';
+const repo='https://github.com/saya-k/LAG-Codex-App/releases/';
+const api='https://api.github.com/repos/saya-k/LAG-Codex-App/releases/latest';
 const names={win32:'LAG-Codex-Setup.exe',darwin:'LAG-Codex-macOS-universal.dmg'};
 const manifest='LAG-Codex-update.json';
 const fixed=repo+'latest/download/'+manifest;
@@ -56,6 +56,8 @@ function candidate(data,current,platform){
   if(!proof&&data.assets.some(a=>a?.name===manifest))throw Error('Invalid manifest metadata');
   return {version:v,notes:plain(data.body),bin,proof};
 }
+// This product ID is part of the signed bytes, not the GitHub repository name.
+// Keep it stable so installed clients can verify the same release on either host.
 function payload(doc){
   if(doc?.schema!==1||!parse(doc.version)||typeof doc.notes!=='string'||doc.notes.length>2400||!doc.notes.trim())
     throw Error('Bad manifest');

@@ -28,9 +28,9 @@
 
 今天哪個專案用掉最多 Token？展開專案，就能看見每段對話各用了多少。下班前打開「工作日报」，核對成果、補上驗證結果，再匯出一份可以繼續編輯的 Word 文件。
 
-本倉庫提供 LAG Codex 工作版的原始碼與安裝包。[歷史版本](https://github.com/saya-k/LAG-Codex/releases)與應用程式內更新仍由原發布倉庫提供，已安裝的使用者無需重新安裝。
+> **使用 work.14 或更早的版本？** 請先退出 LAG Codex，使用上面的安裝包手動升級到 work.15 或更新版本。不用退出 Codex。
 
-若上方連結暫時無法下載，可改用原發布倉庫的最新版本：[Windows](https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-Setup.exe) · [macOS](https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-macOS-universal.dmg)
+> 從 work.15 起，應用程式會直接從這個公開倉庫取得更新，不需要 GitHub 帳號。重裝 work.14 不會更換更新來源。
 
 ## 選擇你的版本
 

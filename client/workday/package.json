@@ -1,17 +1,17 @@
 {
   "name": "open-token-monitor-workday",
-  "version": "0.63.1-work.14",
+  "version": "0.63.1-work.15",
   "productName": "LAG Codex",
   "private": true,
   "description": "LAG Codex: local token usage, quota tracking and daily Word reports for Codex Desktop.",
   "author": "saya-k",
-  "homepage": "https://github.com/saya-k/LAG-Codex",
+  "homepage": "https://github.com/saya-k/LAG-Codex-App",
   "bugs": {
-    "url": "https://github.com/saya-k/LAG-Codex/issues"
+    "url": "https://github.com/saya-k/LAG-Codex-App/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/saya-k/LAG-Codex.git",
+    "url": "https://github.com/saya-k/LAG-Codex-App.git",
     "directory": "client/workday"
   },
   "license": "MIT",

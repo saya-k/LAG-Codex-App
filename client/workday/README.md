@@ -30,7 +30,7 @@ node stage.cjs '<原版安裝目錄>' .\portable '<私有圖示目錄>'
 .\pack\build.ps1
 ```
 
-私有圖示目錄放在儲存庫外，提供同一圖形的 final.png（正方形透明 RGBA）和 LAG.ico（多尺寸）。免安裝版輸出目錄必須是新目錄。建置會一併封裝 docx 的 CommonJS 模組與授權檔。輸出 pack/LAG-Codex-Setup.exe，未簽署。安裝程式為目前使用者單獨安裝；退出工作版後可更新已登記的 0.63.1-work.1 至 work.14，無需退出 Codex。不要將圖示、建置產物或執行時期相依套件提交至原始碼儲存庫。上游匯入時已移除 Antigravity 模組內嵌的兩項 Google OAuth 值，該模組不屬於工作版的啟用範圍。
+私有圖示目錄放在儲存庫外，提供同一圖形的 final.png（正方形透明 RGBA）和 LAG.ico（多尺寸）。免安裝版輸出目錄必須是新目錄。建置會一併封裝 docx 的 CommonJS 模組與授權檔。輸出 pack/LAG-Codex-Setup.exe，未簽署。安裝程式為目前使用者單獨安裝；退出工作版後可更新已登記的 0.63.1-work.1 至 work.15，無需退出 Codex。不要將圖示、建置產物或執行時期相依套件提交至原始碼儲存庫。上游匯入時已移除 Antigravity 模組內嵌的兩項 Google OAuth 值，該模組不屬於工作版的啟用範圍。
 
 ## macOS 通用測試版建置
 
@@ -40,6 +40,6 @@ node stage.cjs '<原版安裝目錄>' .\portable '<私有圖示目錄>'
 
 請使用 1024 × 1024 RGBA 圖示。工具與兩個架構的相依套件由上游 lockfile 暫存副本取得，不在原始碼目錄安裝。electron-builder 建置通用外殼，套用與 Windows 同一組介面和本機紀錄。檢查 Intel / Apple 晶片程式、簽署並驗證，最後產生 LAG-Codex-macOS-universal.dmg。只有 ad hoc 簽署，無 Developer ID 或 Apple 公證。先拖到「應用程式」再啟動。
 
-GitHub 測試工作流程：在 feature/codex-workday 上推送帶有 Build-Workday-Mac: yes 訊息的提交，或手動選擇 Mac 執行器。圖示固定取自 work.7 發行版；先核對安裝程式與圖示的 SHA256，不執行 Windows 軟體。GitHub 託管的 Mac 會掛載磁碟映像、複製並驗證應用程式、檢查原包啟動，再以獨立副本模擬登入項並檢查首啟、圖示、署名與日報。建置產物僅供人工驗收；即使映像驗證成功，仍須另看啟動測試結果。
+GitHub 測試工作流程：在 feature/codex-workday 上推送帶有 Build-Workday-Mac: yes 訊息的提交，或手動選擇 Mac 執行器。圖示固定取自本公開倉庫的 work.14 發行版；先核對安裝程式與圖示的 SHA256，不執行 Windows 軟體。GitHub 託管的 Mac 會掛載磁碟映像、複製並驗證應用程式、檢查原包啟動，再以獨立副本模擬登入項並檢查首啟、圖示、署名與日報。建置產物僅供人工驗收；即使映像驗證成功，仍須另看啟動測試結果。
 
 若要重測已發行的 DMG，請在 Actions → Workday Mac test build → Run workflow 選取與該發行版對應的程式碼，填入 SHA256SUMS.txt 的 DMG 雜湊值（64 位小寫，僅數值）。此模式只下載同版已發行的安裝程式並核對雜湊，不重建或上傳。留空則照常建置。測試不涵蓋網路下載隔離、Apple 公證及使用者電腦的登入項授權。

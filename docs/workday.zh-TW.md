@@ -54,11 +54,13 @@ work.9 及更早版本需先手動安裝 work.12 或更新版本。work.10／11 
 
 只有發行者簽章有效、平台相符且包含安裝檔雜湊的更高主版（如 1.x → 2.x，亦包括 0.x → 1.x）才會要求必更。首次離線或無可信資訊不會鎖定；已驗證必更則重新啟動、取消或斷網都不能回到舊版主畫面。安裝區外的副本、權限不足或不支援的更新可從發行頁手動安裝。舊版客戶端無法追溯套用此政策。
 
-work.14 起，更新檢查優先從 [GitHub 最新發行附件](https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-update.json) 讀取並驗證簽章清單。直連成功時不使用匿名 REST API 額度。只有連線失敗、找不到該入口或服務暫時不可用等情形才會改查舊 API；遇到限流、非預期的重新導向或簽章異常，不會換來源重試。安裝包仍須核對平台、大小及 SHA-256。「更新并重启」會在下載前檢查安裝目錄、版本及同層暫存目錄的建立權限。Windows 安裝登記若短暫不一致，會等候 800 毫秒後重新讀取一次；work.13 仍不一致就停止。work.14 起，只有使用者要求安裝且版本登記持續落後時，才會核對目前使用者的既有登記、安裝位置、主程式與解除安裝程式的版本及發行者、圖示與解除安裝命令。寫入前再次比對，僅把 DisplayVersion 改為目前磁碟版本，不預填待更新版本。之後重新執行檢查，不改登入啟動項。若登記過新、來源不明、並行修改或無法複核，會停止更新。REG_VERSION、REG_IDENTITY 或 REG_REPAIR 持續出現時，請先確認是否開啟正確的安裝副本，再到發行頁手動安裝。最近一次錯誤的時間、版本、階段與錯誤代碼保存在本機設定目錄的 last-update-error.json。舊版的更新流程不會因新版發布而改變，須先成功升級才能使用這些修正。
+work.14 與更早的安裝包不會自動切換來源。請退出工作版，從[公開發布頁](https://github.com/saya-k/LAG-Codex-App/releases/latest)手動安裝 work.15 或較新版本一次。無需移除既有設定或提供 GitHub 憑證。
+
+從 work.15 起，更新檢查優先從 [GitHub 最新發行附件](https://github.com/saya-k/LAG-Codex-App/releases/latest/download/LAG-Codex-update.json) 讀取並驗證簽章清單。直連成功時不使用匿名 REST API 額度。只有連線失敗、找不到該入口或服務暫時不可用等情形才會改查舊 API；遇到限流、非預期的重新導向或簽章異常，不會換來源重試。安裝包仍須核對平台、大小及 SHA-256。「更新并重启」會在下載前檢查安裝目錄、版本及同層暫存目錄的建立權限。Windows 安裝登記若短暫不一致，會等候 800 毫秒後重新讀取一次；work.13 仍不一致就停止。work.14 起，只有使用者要求安裝且版本登記持續落後時，才會核對目前使用者的既有登記、安裝位置、主程式與解除安裝程式的版本及發行者、圖示與解除安裝命令。寫入前再次比對，僅把 DisplayVersion 改為目前磁碟版本，不預填待更新版本。之後重新執行檢查，不改登入啟動項。若登記過新、來源不明、並行修改或無法複核，會停止更新。REG_VERSION、REG_IDENTITY 或 REG_REPAIR 持續出現時，請先確認是否開啟正確的安裝副本，再到發行頁手動安裝。最近一次錯誤的時間、版本、階段與錯誤代碼保存在本機設定目錄的 last-update-error.json。舊版的更新流程不會因新版發布而改變，須先成功升級才能使用這些修正。
 
 維護者從 GitHub Actions 建置 macOS 通用安裝包時，先在一個架構上建置並啟動，再將同一份 DMG 交給另一個架構驗證雜湊、掛載及啟動。兩個工作都成功才可選用該產物。
 
-維護者須檢查兩個安裝包並將 SHA-256 寫入 SHA256SUMS.txt。於原發行帳號的 Windows 電腦執行 `node pack/sign-update.cjs sign <發行目錄> <純文字說明檔>`（在 client/workday 內），使用獨立於儲存庫和安裝包的 DPAPI 加密金鑰產生 LAG-Codex-update.json。安裝包只含驗證公鑰；不要更換既有信任根。將 LAG-Codex-Setup.exe、LAG-Codex-macOS-universal.dmg、LAG-Codex-update.json 與校驗清單一併上傳，核對後發布正式 Latest，標籤 workday-vX.Y.Z-work.N。僅推送程式碼、草稿或預發行版不會觸發更新。更新資訊簽章不等同 Windows Authenticode 或 Apple 公證。
+維護者只在 saya-k/LAG-Codex-App 發行。先建立草稿，檢查兩個安裝包並將 SHA-256 寫入 SHA256SUMS.txt。於原發行帳號的 Windows 電腦執行 `node pack/sign-update.cjs sign <發行目錄> <純文字說明檔>`（在 client/workday 內），使用獨立於儲存庫和安裝包的 DPAPI 加密金鑰產生 LAG-Codex-update.json。安裝包只含驗證公鑰；不要更換既有信任根。將 LAG-Codex-Setup.exe、LAG-Codex-macOS-universal.dmg、LAG-Codex-update.json 與校驗清單一併上傳，核對後發布正式 Latest，標籤 workday-vX.Y.Z-work.N。僅推送程式碼、草稿或預發行版不會觸發更新。更新資訊簽章不等同 Windows Authenticode 或 Apple 公證。
 
 ## 工作日報
 

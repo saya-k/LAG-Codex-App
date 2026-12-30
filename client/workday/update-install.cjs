@@ -279,8 +279,8 @@ async function registration(previous,version){
 }
 function verifyOwner(dir,current,data){
   const old=data.DisplayVersion;
-  const prior=/^0\.63\.1-work\.(1|[3-9]|1[0-3])$/.exec(old);
-  requirePath(prior&&parse(old)&&/^0\.63\.1-work\.(?:[89]|1[0-4])$/.test(current)&&
+  const prior=/^0\.63\.1-work\.(1|[3-9]|1[0-4])$/.exec(old);
+  requirePath(prior&&parse(old)&&/^0\.63\.1-work\.(?:[89]|1[0-5])$/.test(current)&&
     parse(current)&&compare(old,current)<0,'REG_VERSION');
   const build=Number(prior[1]);
   const brand=build<8?'Open Token Monitor 工作版':product;

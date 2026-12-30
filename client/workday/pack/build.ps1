@@ -80,6 +80,6 @@ try{
   & $compiler '/V2' '/WX' '/INPUTCHARSET' 'UTF8' "/DPAYLOAD=$inc" "$here\work.nsi"
   if($LASTEXITCODE){throw "Compiler exit $LASTEXITCODE"}
 }finally{Pop-Location}
-$report=[ordered]@{Product='LAG Codex';Publisher='saya-k';Version='0.63.1-work.14';Trial=[bool]$Trial;Files=$files.Count;SourceKiB=$size;Setup=$dest;Bytes=(Get-Item -LiteralPath $dest).Length;SHA256=(Get-FileHash -LiteralPath $dest).Hash;EntrySHA256=(Get-FileHash -LiteralPath "$source\$entry").Hash}
+$report=[ordered]@{Product='LAG Codex';Publisher='saya-k';Version='0.63.1-work.15';Trial=[bool]$Trial;Files=$files.Count;SourceKiB=$size;Setup=$dest;Bytes=(Get-Item -LiteralPath $dest).Length;SHA256=(Get-FileHash -LiteralPath $dest).Hash;EntrySHA256=(Get-FileHash -LiteralPath "$source\$entry").Hash}
 [IO.File]::WriteAllText("$here\$stem.json",($report|ConvertTo-Json),[Text.UTF8Encoding]::new($false))
 $report|ConvertTo-Json

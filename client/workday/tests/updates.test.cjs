@@ -7,8 +7,8 @@ const {createUpdates}=require('../updates.cjs');
 const {payload,names,manifest,compare,page,repo,parse}=require('../update-release.cjs');
 const key=crypto.generateKeyPairSync('ed25519');
 const publicKey=key.publicKey.export({format:'der',type:'spki'}).toString('base64');
-const latest='https://api.github.com/repos/saya-k/LAG-Codex/releases/latest';
-const fixed='https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-update.json';
+const latest='https://api.github.com/repos/saya-k/LAG-Codex-App/releases/latest';
+const fixed='https://github.com/saya-k/LAG-Codex-App/releases/latest/download/LAG-Codex-update.json';
 const redirected=location=>new Response(null,{status:302,headers:{location}});
 const missing=()=>new Response(null,{status:404});
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -53,6 +53,22 @@ function timers(t){
   t.mock.timers.enable({apis:['Date','setTimeout'],now:Date.UTC(2026,11,30)});
   return async delay=>{t.mock.timers.tick(delay);await flush();};
 }
+test('new release host preserves the original signed product and pins downloads to the app repository',async t=>{
+  const base='https://github.com/saya-k/LAG-Codex-App/releases/';
+  assert.equal(repo,base);
+  for(const platform of Object.keys(names)){
+    const {updates,requests,pages,jobs,holder}=fixture(t,{platform,version:'0.63.1-work.15'});
+    holder.feed=release('0.63.1-work.16');
+    const doc=JSON.parse(holder.feed.text);
+    assert.equal(JSON.parse(payload(doc)).product,'saya-k/LAG-Codex');
+    assert.equal((await updates.check()).canInstall,true);
+    await updates.openRelease();
+    await updates.install();
+    assert.deepEqual(pages,[base+'tag/workday-v0.63.1-work.16']);
+    assert.deepEqual(requests.map(([url])=>url),[fixed,base+'download/workday-v0.63.1-work.16/'+names[platform]]);
+    assert.equal(jobs.length,1);
+  }
+});
 test('numeric versions and stable workday tags only',()=>{
   assert.ok(compare('0.63.1-work.10','0.63.1-work.9')>0);
   assert.ok(compare('2.0.0','1.5.0-work.999')>0);
@@ -312,7 +328,7 @@ test('no API retry for unsigned, malformed, oversized, rate-limited, or untruste
     ()=>new Response(null,{status:429}),()=>new Response(null,{status:403,headers:{'retry-after':'60'}}),
     ()=>{throw Error('net::ERR_CERT_AUTHORITY_INVALID')},
     ...[tag+'?x',tag+'#fragment',tag.replace('saya-k','foreign'),tag.replace('.11/','.011/'),
-       tag.replace(manifest,names.win32),tag.replace('/download/','/../releases/download/'),
+       tag.replace('LAG-Codex-App/','LAG-Codex/'),tag.replace(manifest,names.win32),tag.replace('/download/','/../releases/download/'),
        tag.replace('https:','http:'),'https://release-assets.githubusercontent.com.evil.test/file',
        'https://evil.test@objects.githubusercontent.com/file','https://objects.githubusercontent.com:8443/file',
        latest,fixed].map(url=>()=>redirected(url))

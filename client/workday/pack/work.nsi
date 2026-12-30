@@ -17,12 +17,12 @@ CRCCheck force
 Name "${PRODUCT}"
 OutFile "${TARGET}"
 InstallDir "${ROOT}"
-VIProductVersion "0.63.1.14"
+VIProductVersion "0.63.1.15"
 VIAddVersionKey /LANG=2052 "CompanyName" "saya-k"
 VIAddVersionKey /LANG=2052 "ProductName" "${PRODUCT}"
-VIAddVersionKey /LANG=2052 "ProductVersion" "0.63.1-work.14"
+VIAddVersionKey /LANG=2052 "ProductVersion" "0.63.1-work.15"
 VIAddVersionKey /LANG=2052 "FileDescription" "${PRODUCT} 安装程序"
-VIAddVersionKey /LANG=2052 "FileVersion" "0.63.1.14"
+VIAddVersionKey /LANG=2052 "FileVersion" "0.63.1.15"
 VIAddVersionKey /LANG=2052 "LegalCopyright" "LAG Codex by saya-k; original authors credited in LICENSE and THIRD_PARTY_NOTICES.md"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "安装 ${PRODUCT}"
@@ -123,7 +123,8 @@ Function .onInit
     StrCmp $2 "0.63.1-work.11" known
     StrCmp $2 "0.63.1-work.12" known
     StrCmp $2 "0.63.1-work.13" known
-    StrCmp $2 "0.63.1-work.14" known conflict
+    StrCmp $2 "0.63.1-work.14" known
+    StrCmp $2 "0.63.1-work.15" known conflict
     known:
     StrCpy $UpgradeFrom $2
     IfFileExists "$INSTDIR\Uninstall.exe" 0 conflict
@@ -136,6 +137,7 @@ Function .onInit
     ${AndIf} $UpgradeFrom != "0.63.1-work.12"
     ${AndIf} $UpgradeFrom != "0.63.1-work.13"
     ${AndIf} $UpgradeFrom != "0.63.1-work.14"
+    ${AndIf} $UpgradeFrom != "0.63.1-work.15"
       StrCpy $5 "${LEGACY_ENTRY}"
       IfFileExists "$INSTDIR\${ENTRY}" conflict
     ${EndIf}
@@ -173,7 +175,7 @@ Section "安装工作版"
   !insertmacro InstallLink "$1"
   !ifndef TRIAL
     WriteRegStr HKCU "${KEY}" "DisplayName" "${PRODUCT}"
-    WriteRegStr HKCU "${KEY}" "DisplayVersion" "0.63.1-work.14"
+    WriteRegStr HKCU "${KEY}" "DisplayVersion" "0.63.1-work.15"
     WriteRegStr HKCU "${KEY}" "Publisher" "saya-k"
     WriteRegStr HKCU "${KEY}" "InstallLocation" "$INSTDIR"
     WriteRegStr HKCU "${KEY}" "DisplayIcon" '"$2",0'
@@ -194,6 +196,7 @@ Section "安装工作版"
     ${AndIf} $UpgradeFrom != "0.63.1-work.12"
     ${AndIf} $UpgradeFrom != "0.63.1-work.13"
     ${AndIf} $UpgradeFrom != "0.63.1-work.14"
+    ${AndIf} $UpgradeFrom != "0.63.1-work.15"
       ; Preserve the value name (and Windows' StartupApproved state). Do not
       ; create a Run value when absent or rewrite a customized command.
       ReadRegStr $6 HKCU "${RUN_KEY}" "${LOGIN_NAME}"
@@ -223,6 +226,7 @@ Section "安装工作版"
     ${AndIf} $UpgradeFrom != "0.63.1-work.12"
     ${AndIf} $UpgradeFrom != "0.63.1-work.13"
     ${AndIf} $UpgradeFrom != "0.63.1-work.14"
+    ${AndIf} $UpgradeFrom != "0.63.1-work.15"
       !insertmacro RetireTransport
     ${EndIf}
   !endif

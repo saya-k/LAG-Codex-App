@@ -201,7 +201,7 @@ function stale(build=6,installed=12){
   return state;
 }
 test('registration preflight repairs only the stale display version of a recognized install',async()=>{
-  for(const [build,installed] of [[6,12],[7,13],[8,12],[13,14]]){
+  for(const [build,installed] of [[6,12],[7,13],[8,12],[13,14],[14,15]]){
     const f=stale(build,installed);
     if(build===7)f.data.Publisher='saya-k';
     const before=structuredClone(f.data);
