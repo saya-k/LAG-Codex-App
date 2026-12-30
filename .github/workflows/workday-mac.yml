@@ -50,7 +50,7 @@ jobs:
           tag=workday-v0.63.1-work.7
           cd "$RUNNER_TEMP"
           for try in {1..12}; do
-            if gh release download "$tag" -R "$GITHUB_REPOSITORY" -p 'LAG-Codex-Setup.exe' --clobber; then
+            if gh release download "$tag" -R "saya-k/LAG-Codex" -p 'LAG-Codex-Setup.exe' --clobber; then
               break
             fi
             sleep 10

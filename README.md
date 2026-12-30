@@ -13,29 +13,33 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-Setup.exe"><strong>下載 Windows 版 (.exe)</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-macOS-universal.dmg"><strong>下載 Mac 版 (.dmg)</strong></a>
+  <a href="https://github.com/saya-k/LAG-Codex-App/releases/latest/download/LAG-Codex-Setup.exe"><strong>下載 Windows 版 (.exe)</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/saya-k/LAG-Codex-App/releases/latest/download/LAG-Codex-macOS-universal.dmg"><strong>下載 Mac 版 (.dmg)</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/saya-k/LAG-Codex/releases/latest">版本說明與校驗碼</a> ·
+  <a href="https://github.com/saya-k/LAG-Codex-App/releases/latest">版本說明與校驗碼</a> ·
   <a href="./docs/workday.zh-TW.md">使用指南</a> ·
   <a href="./README.en.md">English</a> ·
-  <a href="https://github.com/saya-k/LAG-Codex/issues">回報問題</a>
+  <a href="https://github.com/saya-k/LAG-Codex-App/issues">回報問題</a>
 </p>
 
 <p align="center">工作版作者與維護者：<a href="https://github.com/saya-k"><strong>@saya-k</strong></a></p>
 
 今天哪個專案用掉最多 Token？展開專案，就能看見每段對話各用了多少。下班前打開「工作日报」，核對成果、補上驗證結果，再匯出一份可以繼續編輯的 Word 文件。
 
+本倉庫提供 LAG Codex 工作版的原始碼與安裝包。[歷史版本](https://github.com/saya-k/LAG-Codex/releases)與應用程式內更新仍由原發布倉庫提供，已安裝的使用者無需重新安裝。
+
+若上方連結暫時無法下載，可改用原發布倉庫的最新版本：[Windows](https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-Setup.exe) · [macOS](https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-macOS-universal.dmg)
+
 ## 選擇你的版本
 
 | 電腦 | 安裝方式 |
 | :--- | :--- |
-| [Windows x64](https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-Setup.exe) | 執行安裝程式。如果已裝舊版，先從系統匣退出工作版，不用退出 Codex。 |
-| [Mac · Apple 晶片與 Intel](https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-macOS-universal.dmg) | 打開磁碟映像，將 **LAG Codex** 拖進「應用程式」，再從該處啟動。 |
+| [Windows x64](https://github.com/saya-k/LAG-Codex-App/releases/latest/download/LAG-Codex-Setup.exe) | 執行安裝程式。如果已裝舊版，先從系統匣退出工作版，不用退出 Codex。 |
+| [Mac · Apple 晶片與 Intel](https://github.com/saya-k/LAG-Codex-App/releases/latest/download/LAG-Codex-macOS-universal.dmg) | 打開磁碟映像，將 **LAG Codex** 拖進「應用程式」，再從該處啟動。 |
 
-> **目前提供公開測試版。** Windows 包未簽署；Mac 包為臨時簽署，尚未經 Apple 公證或 Mac 實機安裝驗證。請先核對[發布頁的 SHA256](https://github.com/saya-k/LAG-Codex/releases/latest)。若公司裝置限制安裝，請交由管理員審核。
+> **目前提供公開測試版。** Windows 包未簽署；Mac 包為臨時簽署，尚未經 Apple 公證或 Mac 實機安裝驗證。請先核對[發布頁的 SHA256](https://github.com/saya-k/LAG-Codex-App/releases/latest)。若公司裝置限制安裝，請交由管理員審核。
 
 ## 在浮窗裡看什麼？
 

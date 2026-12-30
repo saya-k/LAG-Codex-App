@@ -1,6 +1,6 @@
 # LAG Codex · 工作版浮窗
 
-工作版作者與維護者：[saya-k](https://github.com/saya-k)。[下載最新公開測試版](https://github.com/saya-k/LAG-Codex/releases/latest)；各版本的安裝包、簽署資訊和校驗碼以對應的發布頁為準。工作版的署名不取代上游授權與作者。
+工作版作者與維護者：[saya-k](https://github.com/saya-k)。[下載最新公開測試版](https://github.com/saya-k/LAG-Codex-App/releases/latest)；各版本的安裝包、簽署資訊和校驗碼以對應的發布頁為準。工作版的署名不取代上游授權與作者。
 
 這是 Windows x64 及 macOS（Apple 晶片、Intel）的本機工作測試版，不是一般的公司版 Hub 用戶端。工作版另有自己的安裝目錄、使用者設定和程序，可以和原版同時開啟。它不會修改原版的帳號、模型、Hub 連線或上游的檔案。
 

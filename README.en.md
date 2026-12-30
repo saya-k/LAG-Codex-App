@@ -6,13 +6,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-Setup.exe"><strong>Windows x64 (.exe)</strong></a> ·
-  <a href="https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-macOS-universal.dmg"><strong>Mac Universal (.dmg)</strong></a> ·
-  <a href="https://github.com/saya-k/LAG-Codex/releases/latest">Release notes and checksums</a> ·
+  <a href="https://github.com/saya-k/LAG-Codex-App/releases/latest/download/LAG-Codex-Setup.exe"><strong>Windows x64 (.exe)</strong></a> ·
+  <a href="https://github.com/saya-k/LAG-Codex-App/releases/latest/download/LAG-Codex-macOS-universal.dmg"><strong>Mac Universal (.dmg)</strong></a> ·
+  <a href="https://github.com/saya-k/LAG-Codex-App/releases/latest">Release notes and checksums</a> ·
   <a href="README.md">繁體中文</a>
 </p>
 
 Find the project or conversation that used the most tokens today, check your last recorded quota and reset time, or compare models and reasoning effort. For longer trends, switch to the 7-day or 30-day view. Review your daily work and export an editable Word report.
+
+This repository hosts the desktop source and installers. In-app updates and [earlier releases](https://github.com/saya-k/LAG-Codex/releases) remain on the original channel. Existing installations need no changes.
+
+If the links above are unavailable, get the latest build from the original channel: [Windows](https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-Setup.exe) · [macOS](https://github.com/saya-k/LAG-Codex/releases/latest/download/LAG-Codex-macOS-universal.dmg)
 
 ## Install and try it
 
@@ -22,7 +26,7 @@ Find the project or conversation that used the most tokens today, check your las
 
 **Public test build:** the Windows installer is unsigned. The Mac app is ad hoc signed, not notarized, and has not been installed on a physical Mac for testing. Check the published SHA256 values before installation.
 
-[Work edition source](client/workday/) · [Issues](https://github.com/saya-k/LAG-Codex/issues) · [Original team hub documentation](docs/README.hub.en.md)
+[Work edition source](client/workday/) · [Issues](https://github.com/saya-k/LAG-Codex-App/issues) · [Original team hub documentation](docs/README.hub.en.md)
 
 ## Mini view and updates
 

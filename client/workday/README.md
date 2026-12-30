@@ -1,6 +1,6 @@
 # LAG Codex · 工作版建置與使用
 
-工作版作者與維護者：[saya-k](https://github.com/saya-k) · [下載 Windows 或 Mac 版](https://github.com/saya-k/LAG-Codex/releases/latest)
+工作版作者與維護者：[saya-k](https://github.com/saya-k) · [下載 Windows 或 Mac 版](https://github.com/saya-k/LAG-Codex-App/releases/latest)
 
 此分支以 markku636/open-token-monitor 的 Electron 用戶端為基礎。保留原始用戶端、Hub、Tauri、文件和授權條款。工作版程式碼在 client/workday；建置時僅修改暫存副本。提供 Windows x64、macOS 通用測試版，不是官方發行版。
 
