@@ -17,6 +17,9 @@ test('Windows package, shortcuts and publisher use LAG Codex',()=>{
   assert.ok(installer.includes('"CompanyName" "saya-k"'));
   const version=require('../package.json').version;
   const pe=version.replace('-work.','.');
+  const lock=require('../package-lock.json');
+  assert.equal(lock.version,version);
+  assert.equal(lock.packages[''].version,version);
   assert.ok(installer.includes('VIProductVersion "'+pe+'"'));
   assert.ok(installer.includes('"FileVersion" "'+pe+'"'));
   assert.ok(installer.includes('"ProductVersion" "'+version+'"'));
@@ -28,8 +31,11 @@ test('Windows package, shortcuts and publisher use LAG Codex',()=>{
 });
 
 test('upgrades verify installed version, locked executable, exact Run command and shortcut ownership',()=>{
-  for(let i=1;i<=15;i++)assert.ok(installer.includes('StrCmp $2 "0.63.1-work.'+i+'"'));
-  for(const version of [8,9,10,11,12,13,14,15])assert.equal(installer.split('$UpgradeFrom != "0.63.1-work.'+version+'"').length,4);
+  const latest=Number(require('../package.json').version.split('-work.')[1]);
+  assert.ok(latest>=16);
+  for(let i=1;i<=latest;i++)assert.ok(installer.includes('StrCmp $2 "0.63.1-work.'+i+'"'));
+  assert.ok(installer.includes('StrCmp $2 "0.63.1-work.'+latest+'" known conflict'));
+  for(let version=8;version<=latest;version++)assert.equal(installer.split('$UpgradeFrom != "0.63.1-work.'+version+'"').length,4);
   assert.ok(installer.includes('!define LEGACY_ENTRY "Token Monitor Work.exe"'));
   assert.ok(installer.includes('CreateFileW(w "$INSTDIR\\$5"'));
   assert.ok(installer.includes('StrCmp $3 -1 busy'));

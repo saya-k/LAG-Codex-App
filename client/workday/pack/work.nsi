@@ -17,16 +17,16 @@ CRCCheck force
 Name "${PRODUCT}"
 OutFile "${TARGET}"
 InstallDir "${ROOT}"
-VIProductVersion "0.63.1.15"
+VIProductVersion "0.63.1.16"
 VIAddVersionKey /LANG=2052 "CompanyName" "saya-k"
 VIAddVersionKey /LANG=2052 "ProductName" "${PRODUCT}"
-VIAddVersionKey /LANG=2052 "ProductVersion" "0.63.1-work.15"
+VIAddVersionKey /LANG=2052 "ProductVersion" "0.63.1-work.16"
 VIAddVersionKey /LANG=2052 "FileDescription" "${PRODUCT} 安装程序"
-VIAddVersionKey /LANG=2052 "FileVersion" "0.63.1.15"
+VIAddVersionKey /LANG=2052 "FileVersion" "0.63.1.16"
 VIAddVersionKey /LANG=2052 "LegalCopyright" "LAG Codex by saya-k; original authors credited in LICENSE and THIRD_PARTY_NOTICES.md"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "安装 ${PRODUCT}"
-!define MUI_WELCOMEPAGE_TEXT "仅为当前用户安装，不替换原版。$\r$\n$\r$\n首次使用默认登录启动、跟随 Codex、关闭收至托盘，可在「常规」关闭。按本机用量归集项目和对话标题，不发邮件。定期向 GitHub 检查版本，可关闭普通提醒；跨主版本需要更新，确认后才下载安装。详细记录需本人确认接入，无需另装 Pw-Ai。$\r$\n$\r$\n$INSTDIR"
+!define MUI_WELCOMEPAGE_TEXT "仅为当前用户安装，不替换原版。默认登录启动、跟随 Codex，关闭 LAG 时收至托盘。$\r$\nWindows 开启「跟随 Codex」后使用当前用户的计划任务随 Codex 启动，最后一个窗口关闭后自动退出；可在常规中关闭。$\r$\n按本机用量归集项目和对话标题，不发邮件。详细记录需本人确认接入，无需另装 Pw-Ai。定期向 GitHub 检查版本，普通提醒可关；跨主版本需更新，确认后才下载安装。$\r$\n$INSTDIR"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
 !ifndef TRIAL
@@ -124,7 +124,8 @@ Function .onInit
     StrCmp $2 "0.63.1-work.12" known
     StrCmp $2 "0.63.1-work.13" known
     StrCmp $2 "0.63.1-work.14" known
-    StrCmp $2 "0.63.1-work.15" known conflict
+    StrCmp $2 "0.63.1-work.15" known
+    StrCmp $2 "0.63.1-work.16" known conflict
     known:
     StrCpy $UpgradeFrom $2
     IfFileExists "$INSTDIR\Uninstall.exe" 0 conflict
@@ -138,6 +139,7 @@ Function .onInit
     ${AndIf} $UpgradeFrom != "0.63.1-work.13"
     ${AndIf} $UpgradeFrom != "0.63.1-work.14"
     ${AndIf} $UpgradeFrom != "0.63.1-work.15"
+    ${AndIf} $UpgradeFrom != "0.63.1-work.16"
       StrCpy $5 "${LEGACY_ENTRY}"
       IfFileExists "$INSTDIR\${ENTRY}" conflict
     ${EndIf}
@@ -175,7 +177,7 @@ Section "安装工作版"
   !insertmacro InstallLink "$1"
   !ifndef TRIAL
     WriteRegStr HKCU "${KEY}" "DisplayName" "${PRODUCT}"
-    WriteRegStr HKCU "${KEY}" "DisplayVersion" "0.63.1-work.15"
+    WriteRegStr HKCU "${KEY}" "DisplayVersion" "0.63.1-work.16"
     WriteRegStr HKCU "${KEY}" "Publisher" "saya-k"
     WriteRegStr HKCU "${KEY}" "InstallLocation" "$INSTDIR"
     WriteRegStr HKCU "${KEY}" "DisplayIcon" '"$2",0'
@@ -197,6 +199,7 @@ Section "安装工作版"
     ${AndIf} $UpgradeFrom != "0.63.1-work.13"
     ${AndIf} $UpgradeFrom != "0.63.1-work.14"
     ${AndIf} $UpgradeFrom != "0.63.1-work.15"
+    ${AndIf} $UpgradeFrom != "0.63.1-work.16"
       ; Preserve the value name (and Windows' StartupApproved state). Do not
       ; create a Run value when absent or rewrite a customized command.
       ReadRegStr $6 HKCU "${RUN_KEY}" "${LOGIN_NAME}"
@@ -227,6 +230,7 @@ Section "安装工作版"
     ${AndIf} $UpgradeFrom != "0.63.1-work.13"
     ${AndIf} $UpgradeFrom != "0.63.1-work.14"
     ${AndIf} $UpgradeFrom != "0.63.1-work.15"
+    ${AndIf} $UpgradeFrom != "0.63.1-work.16"
       !insertmacro RetireTransport
     ${EndIf}
   !endif

@@ -16,4 +16,7 @@ Object.assign(process.env,{TOKEN_MONITOR_SHARED_DIR:profile,TOKEN_MONITOR_CLIENT
 const command=process.argv[1];
 if(command==='--workday-append'||command==='--workday-detach'){
   require('./integration.cjs').runLocalCommand(app,profile,command);
+}else if(process.platform==='win32' && process.argv.includes('--workday-follow-codex') &&
+    !require('./follow-task.cjs').shouldLaunch(app,profile)){
+  app.exit(0);
 }else require('../src/electron/main.js');

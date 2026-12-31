@@ -237,6 +237,14 @@ function patchLifecycle(source) {
     "...(settings?.trayMode || holdFirstWorkdayWindow ? { windowHidden: '1' } : {}),");
   edit('  applyMacActivationPolicy();\n  createWindow();',
     '  applyMacActivationPolicy({ mainWindowVisible: !holdFirstWorkdayWindow });\n  createWindow();');
+  // An event launch must not steal focus from the running copy.
+  const second = "app.on('second-instance', focusExistingWindow);";
+  edit(second, [
+    "app.on('second-instance', (event,args,...rest) => {",
+    "  if (process.platform === 'win32' && args?.includes('--workday-follow-codex')) return;",
+    "  focusExistingWindow(event,args,...rest);",
+    "});"
+  ].join('\n'));
   // Finder can reactivate the waiting app instead of spawning a second instance.
   const activate="  app.on('activate', () => {";
   edit(activate,activate+'\n    if (!quitRequested && mainWindow && !mainWindow.isDestroyed() && !mainWindow.isVisible()) return focusExistingWindow();');

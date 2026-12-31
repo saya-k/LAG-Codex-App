@@ -54,7 +54,7 @@ function prepare(runtime,output,brandDir){
   copy(ico,path.join(app,'assets/icon.ico'));
   execFileSync(path.join(__dirname,'node_modules/rcedit/bin/rcedit-x64.exe'),[
     path.join(output,binary),'--set-icon',ico,
-    '--set-file-version','0.63.1.15','--set-product-version','0.63.1.15',
+    '--set-file-version','0.63.1.16','--set-product-version','0.63.1.16',
     '--set-version-string','ProductName',pkg.productName,
     '--set-version-string','InternalName',pkg.productName,
     '--set-version-string','OriginalFilename',binary,
@@ -76,7 +76,7 @@ function stageOverlay(app,meta,png){
   }
   fs.writeFileSync(path.join(app,'package.json'),JSON.stringify(workManifest(meta),null,2));
   for(const name of ['entry.cjs','main.cjs','preload.cjs','facts.cjs','daily.cjs','archives.cjs','today.cjs','word.cjs','calendar.js','report.js','report.css','report.html',
-    'lifecycle.cjs','options.cjs','integration.cjs','records.cjs','mini-window.cjs','live-task.cjs','updates.cjs',
+    'lifecycle.cjs','follow-task.cjs','follow-exit.cjs','options.cjs','integration.cjs','records.cjs','mini-window.cjs','live-task.cjs','updates.cjs',
     'update-release.cjs','update-network.cjs','update-key.json','update-install.cjs']){
     copy(path.join(__dirname,name),path.join(app,'workday',name));
   }

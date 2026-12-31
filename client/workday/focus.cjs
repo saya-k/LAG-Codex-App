@@ -86,7 +86,9 @@ function settingsHtml(source) {
         <div id="workdayUnused" hidden inert>
           <div id="wdGeneral" class="settings-subgroup">
             ${toggle('wdAutoStart','登录时启动')}
-            ${toggle('wdFollowCodex','跟随 Codex','Codex 关闭后隐藏到托盘并暂停采集，重新打开后继续。建议同时开启登录时启动。')}
+            ${toggle('wdFollowCodex','跟随 Codex',process.platform==='win32'
+              ? '标准安装版使用当前用户的计划任务随 Codex 桌面版启动。关闭最后一个窗口后自动退出，最小化不退出。'
+              : 'Codex 关闭后隐藏到托盘并暂停采集，重新打开后继续。建议同时开启登录时启动。')}
             ${toggle('wdCloseToTray','关闭时收起到托盘','关闭此项后，点击 × 退出工作版。')}
           </div>
           <div id="wdHome" class="settings-subgroup">

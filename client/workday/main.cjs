@@ -104,7 +104,7 @@ function attach(stats,widget,geometry){
     const saved=options.read();
     const status=records.status();
     return {...saved,version:app.getVersion(),folder:wordFolder(saved.folder),
-      autoStart:life.autoStart(),loginNotice:life.loginNotice(),status:{...status,lastAt,active:life.active(),
+      autoStart:life.autoStart(),loginNotice:followTask.notice()||life.loginNotice(),status:{...status,lastAt,active:life.active(),
         available:status.available&&!observationError,integration:integration.status()},
       ...(error?{error}:{})};
   }
@@ -113,6 +113,7 @@ function attach(stats,widget,geometry){
       const before=options.read();
       const apply=['followCodex','autoStart','closeToTray'].some(k=>Object.hasOwn(patch||{},k));
       const after=await options.update(patch,apply?(next,prev)=>life.apply(next,prev):null,folder,life.autoStart);
+      if(before.followCodex!==after.followCodex)await followTask.sync(after.followCodex);
       if(before.autoUpdate!==after.autoUpdate)updates.setEnabled(after.autoUpdate);
       if(before.recording!==after.recording) {lastAt=0;observationError=false;}
       schedule(after.recording&&!before.recording);
@@ -230,6 +231,14 @@ function attach(stats,widget,geometry){
   }
   app.on('web-contents-created',ready);
   life.start();
+  const followTask = require('./follow-task.cjs').createFollowTask(app);
+  void followTask.sync(options.read().followCodex);
+  if (followTask.supported) {
+    require('./follow-exit.cjs').attachCodexFollowExit({
+      app, BrowserWindow, widget, options, updates, canExit: followTask.ready,
+      hasWork: () => !!(stopped || pending || (report && !report.isDestroyed()))
+    });
+  }
   schedule(true);
   updates.setEnabled(options.read().autoUpdate);
   return {...life,mini};

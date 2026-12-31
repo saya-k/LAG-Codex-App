@@ -147,10 +147,11 @@ function submit(profile,body,thread=process.env.CODEX_THREAD_ID){
 
 function runLocalCommand(app,profile,mode){
   const finish=response=>process.stdout.write(JSON.stringify(response)+'\n',()=>app.exit(response.ok?0:1));
-  app.whenReady().then(()=>{
+  app.whenReady().then(async()=>{
     try{
       const link=createIntegration({profile,exe:process.execPath});
       if(mode==='--workday-detach'){
+        await require('./follow-task.cjs').createFollowTask(app).sync(false);
         if(link.status()==='linked')link.change('linked');
         app.exit(0);return;
       }
