@@ -88,7 +88,7 @@
   let value=null,busy=false,revision=0;
   function message(text,error=false) {
     const status=get('wdSettingsMessage');
-    status.textContent=text||'仅本机';
+    status.textContent=text||'本机设置';
     status.title=text||'';
     status.classList.toggle('error',error);
   }
@@ -238,7 +238,7 @@
       revealTimer=setTimeout(revealActions,320);
     }
   });
-  get('settingsPanel').addEventListener('wheel',stopReveal,{passive:true});
+  for(const event of ['wheel','pointerdown','keydown'])get('settingsPanel').addEventListener(event,stopReveal,{passive:true});
   function paintUpdate() {
     const view=updateView(update);
     const {available,required,working,downloading,installing}=view;

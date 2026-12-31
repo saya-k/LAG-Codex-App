@@ -36,7 +36,7 @@ function build(destination,icon) {
   const productName=pkg.productName;
   const copyright='Copyright © 2026 '+pkg.author+' (LAG Codex modifications)';
   const cfg={name,version,description,license,productName,author:pkg.author,main:'stub.cjs',
-    build:{productName,copyright,buildVersion:'0.63.1.16',appId:'local.opentokenmonitor.workday',asar:true,npmRebuild:false,
+    build:{productName,copyright,buildVersion:'0.63.1.17',appId:'local.opentokenmonitor.workday',asar:true,npmRebuild:false,
       electronVersion:upstream.devDependencies.electron,files:['stub.cjs','package.json'],
       mac:{identity:null,notarize:false,icon:'icon.png',category:'public.app-category.developer-tools',
         extendInfo:{LSUIElement:true,NSHumanReadableCopyright:copyright}}}};

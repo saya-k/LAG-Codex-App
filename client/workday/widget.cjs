@@ -158,6 +158,12 @@ function patchPreload(source) {
     "  installUpdate: () => ipcRenderer.invoke('workday:install-update'),",
     "  cancelUpdate: () => ipcRenderer.invoke('workday:cancel-update'),",
     "  openRelease: () => ipcRenderer.invoke('workday:open-release'),",
+    "  ...(process.platform==='win32'?{",
+    "    requestCompanyReview: () => ipcRenderer.invoke('workday:company-request'),",
+    "    companyStatus: () => ipcRenderer.invoke('workday:company-status'),",
+    "    pauseCompany: paused => ipcRenderer.invoke('workday:company-pause',paused),",
+    "    disconnectCompany: () => ipcRenderer.invoke('workday:company-disconnect'),",
+    "  }:{}),",
     "  quitForUpdate: () => ipcRenderer.invoke('workday:quit-for-update'),",
     "  onUpdate: callback => {",
     "    const notify = (_, value) => callback(value);",
@@ -174,7 +180,7 @@ function patchHtml(source) {
   s = once(s, '<link rel="stylesheet" href="styles.css" />',
     '<link rel="stylesheet" href="styles.css" />\n    <link rel="stylesheet" href="usage.css" />\n    <link rel="stylesheet" href="preferences.css" />');
   s = once(s, '<script src="app.js"></script>',
-    '<script src="metrics.js"></script>\n    <script src="usage.js"></script>\n    <script src="app.js"></script>\n    <script src="preferences.js"></script>\n    <script src="mini.js"></script>');
+    '<script src="metrics.js"></script>\n    <script src="usage.js"></script>\n    <script src="app.js"></script>\n    <script src="preferences.js"></script>\n    <script src="company-settings.js"></script>\n    <script src="mini.js"></script>');
   s = once(s, '<div class="total-number-row">',
     '<div class="total-number-row"><div id="workdayTotal" class="total-number">—</div>');
   s = once(s, 'data-period-slot="today">DAY', 'data-period-slot="today">今日');

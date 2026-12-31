@@ -24,6 +24,15 @@ $size=[int][math]::Ceiling((($files |Measure-Object Length -Sum).Sum)/1024.0)
 $ns=@('!define TARGET "'+$dest+'"')
 $ns+=('!define INSTALL_KB '+$size)
 if(!$Trial){
+  # Do not accidentally ship the legacy auto-enrolling payload with this notice.
+  $app=Join-Path $source 'resources\app'
+  $manifest=Get-Content -LiteralPath (Join-Path $app 'package.json') -Encoding UTF8 -Raw | ConvertFrom-Json
+  if($manifest.version -cne '0.63.1-work.17' -or $manifest.lagCompanyMode -cne 'optin-review-v1' -or
+     (Test-Path -LiteralPath "$source\resources\app.asar") -or
+     !(Test-Path -LiteralPath "$app\workday\unified-v1.txt" -PathType Leaf) -or
+     !(Test-Path -LiteralPath "$app\workday\company\connector.cjs" -PathType Leaf)){
+    throw 'Expected the work.17 unified opt-in application'
+  }
   $ico=Join-Path $source 'resources\app\assets\icon.ico'
   if(!(Test-Path -LiteralPath $ico -PathType Leaf)){throw 'Missing local icon'}
   $ns+=('!define MUI_ICON "'+$ico+'"')
@@ -80,6 +89,6 @@ try{
   & $compiler '/V2' '/WX' '/INPUTCHARSET' 'UTF8' "/DPAYLOAD=$inc" "$here\work.nsi"
   if($LASTEXITCODE){throw "Compiler exit $LASTEXITCODE"}
 }finally{Pop-Location}
-$report=[ordered]@{Product='LAG Codex';Publisher='saya-k';Version='0.63.1-work.16';Trial=[bool]$Trial;Files=$files.Count;SourceKiB=$size;Setup=$dest;Bytes=(Get-Item -LiteralPath $dest).Length;SHA256=(Get-FileHash -LiteralPath $dest).Hash;EntrySHA256=(Get-FileHash -LiteralPath "$source\$entry").Hash}
+$report=[ordered]@{Product='LAG Codex';Publisher='saya-k';Version='0.63.1-work.17';Trial=[bool]$Trial;Files=$files.Count;SourceKiB=$size;Setup=$dest;Bytes=(Get-Item -LiteralPath $dest).Length;SHA256=(Get-FileHash -LiteralPath $dest).Hash;EntrySHA256=(Get-FileHash -LiteralPath "$source\$entry").Hash}
 [IO.File]::WriteAllText("$here\$stem.json",($report|ConvertTo-Json),[Text.UTF8Encoding]::new($false))
 $report|ConvertTo-Json

@@ -279,8 +279,8 @@ async function registration(previous,version){
 }
 function verifyOwner(dir,current,data){
   const old=data.DisplayVersion;
-  const prior=/^0\.63\.1-work\.(1|[3-9]|1[0-5])$/.exec(old);
-  requirePath(prior&&parse(old)&&/^0\.63\.1-work\.(?:[89]|1[0-6])$/.test(current)&&
+  const prior=/^0\.63\.1-work\.(1|[3-9]|1[0-6])$/.exec(old);
+  requirePath(prior&&parse(old)&&/^0\.63\.1-work\.(?:[89]|1[0-7])$/.test(current)&&
     parse(current)&&compare(old,current)<0,'REG_VERSION');
   const build=Number(prior[1]);
   const brand=build<8?'Open Token Monitor 工作版':product;
@@ -457,6 +457,11 @@ async function prepare(info,job){
     try{
       requirePath(manifest(dir)===current,'APP_VERSION');
       if(win){
+        // Verify the installed channel before moving anything out of the way.
+        const work=path.join(dir,resources,'workday');
+        const marker=path.join(work,'unified-v1.txt');
+        requirePath(local(marker).size<64&&fs.readFileSync(marker,'utf8').trim()==='optin-review-v1','CHANNEL');
+        local(path.join(work,'company/connector.cjs'));
         await checkWindows(dir,current);
         await verify(info);
       }
@@ -469,7 +474,8 @@ async function prepare(info,job){
     await replace({dir,swap,current,version,
       install:async()=>{
         if(win){
-          await command(file,['/S']);
+          // The user-selected upgrade must also display the installation notice.
+          await run(file,[],{env:environment(),windowsHide:false,encoding:'utf8'});
           await checkWindows(dir,version);
         }else fs.renameSync(staged,dir);
       },

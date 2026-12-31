@@ -1,6 +1,6 @@
 {
   "name": "open-token-monitor-workday",
-  "version": "0.63.1-work.16",
+  "version": "0.63.1-work.17",
   "productName": "LAG Codex",
   "private": true,
   "description": "LAG Codex: local token usage, quota tracking and daily Word reports for Codex Desktop.",

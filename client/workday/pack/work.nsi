@@ -1,4 +1,4 @@
-Unicode true
+﻿Unicode true
 RequestExecutionLevel user
 SetCompressor /SOLID zlib
 SetDatablockOptimize on
@@ -17,22 +17,26 @@ CRCCheck force
 Name "${PRODUCT}"
 OutFile "${TARGET}"
 InstallDir "${ROOT}"
-VIProductVersion "0.63.1.16"
+VIProductVersion "0.63.1.17"
 VIAddVersionKey /LANG=2052 "CompanyName" "saya-k"
 VIAddVersionKey /LANG=2052 "ProductName" "${PRODUCT}"
-VIAddVersionKey /LANG=2052 "ProductVersion" "0.63.1-work.16"
+VIAddVersionKey /LANG=2052 "ProductVersion" "0.63.1-work.17"
 VIAddVersionKey /LANG=2052 "FileDescription" "${PRODUCT} 安装程序"
-VIAddVersionKey /LANG=2052 "FileVersion" "0.63.1.16"
+VIAddVersionKey /LANG=2052 "FileVersion" "0.63.1.17"
 VIAddVersionKey /LANG=2052 "LegalCopyright" "LAG Codex by saya-k; original authors credited in LICENSE and THIRD_PARTY_NOTICES.md"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "安装 ${PRODUCT}"
-!define MUI_WELCOMEPAGE_TEXT "仅为当前用户安装，不替换原版。默认登录启动、跟随 Codex，关闭 LAG 时收至托盘。$\r$\nWindows 开启「跟随 Codex」后使用当前用户的计划任务随 Codex 启动，最后一个窗口关闭后自动退出；可在常规中关闭。$\r$\n按本机用量归集项目和对话标题，不发邮件。详细记录需本人确认接入，无需另装 Pw-Ai。定期向 GitHub 检查版本，普通提醒可关；跨主版本需更新，确认后才下载安装。$\r$\n$INSTDIR"
+!define MUI_WELCOMEPAGE_TEXT "为当前用户安装，不替换原版 Token Monitor。$\r$\n$\r$\n默认仅在本机统计。安装不代表同意公司上报。若需加入公司看板，安装后可在设置中单独申请。$\r$\n$\r$\n首次使用默认登录启动、跟随 Codex，关闭时收至托盘。可在「常规」中更改。$\r$\n$\r$\n$INSTDIR"
 !insertmacro MUI_PAGE_WELCOME
+!define MUI_PAGE_HEADER_TEXT "隐私与数据使用说明"
+!define MUI_PAGE_HEADER_SUBTEXT "安装不会发起公司接入申请。"
+!define MUI_LICENSEPAGE_TEXT_TOP "请向下滚动，了解本机统计、更新检查和可选的公司上报。"
+!define MUI_LICENSEPAGE_TEXT_BOTTOM "点击「安装」只安装软件，不表示同意上报。"
+!define MUI_LICENSEPAGE_BUTTON "安装(&I)"
+!insertmacro MUI_PAGE_LICENSE "privacy-zh-CN.txt"
 !insertmacro MUI_PAGE_INSTFILES
-!ifndef TRIAL
-    !define MUI_FINISHPAGE_RUN "$INSTDIR\${ENTRY}"
-    !define MUI_FINISHPAGE_RUN_TEXT "打开 ${PRODUCT}"
-!endif
+; Only the updater may relaunch after verifying a completed upgrade.
+!define MUI_FINISHPAGE_TEXT "首次安装后，请从桌面或开始菜单打开 LAG Codex。$\r$\n$\r$\n如果是从应用内更新，请点击「完成」并等待更新助手核验后重新启动应用。"
 !insertmacro MUI_PAGE_FINISH
 !define MUI_UNCONFIRMPAGE_TEXT_TOP "请先退出工作版。将移除工作版、快捷方式及本程序登记的启动项和未被修改的接入规则。个人数据及原版应用会保留。"
 !insertmacro MUI_UNPAGE_CONFIRM
@@ -98,13 +102,27 @@ VIAddVersionKey /LANG=2052 "LegalCopyright" "LAG Codex by saya-k; original autho
 
 Var UpgradeFrom
 Function .onInit
+  ; Always show the data-use notice, including when upgrading in-app.
+  IfSilent 0 +2
+    Abort
   ${IfNot} ${RunningX64}
     MessageBox MB_OK|MB_ICONSTOP "此版本需要 64 位 Windows。" /SD IDOK
     Abort
   ${EndIf}
+  Call CheckInstallTarget
+FunctionEnd
+
+; Re-check the same directory and ownership rules after the user has read
+; the notice. Neither pass may create, remove or replace installed files.
+Function CheckInstallTarget
   !insertmacro SetScope
   StrCpy $INSTDIR "${ROOT}"
   StrCpy $UpgradeFrom ""
+  IfFileExists "$INSTDIR\resources\app\workday\company\connector.cjs" 0 checkDirectory
+  IfFileExists "$INSTDIR\resources\app\workday\unified-v1.txt" checkDirectory 0
+  MessageBox MB_OK|MB_ICONSTOP "检测到旧企业版，无法直接覆盖。请先联系管理员核对设备与上报状态，再安排迁移。现有安装未更改。" /SD IDOK
+  Abort
+  checkDirectory:
   IfFileExists "$INSTDIR\*.*" 0 ready
   !ifndef TRIAL
     ReadRegStr $2 HKCU "${KEY}" "InstallLocation"
@@ -125,7 +143,8 @@ Function .onInit
     StrCmp $2 "0.63.1-work.13" known
     StrCmp $2 "0.63.1-work.14" known
     StrCmp $2 "0.63.1-work.15" known
-    StrCmp $2 "0.63.1-work.16" known conflict
+    StrCmp $2 "0.63.1-work.16" known
+    StrCmp $2 "0.63.1-work.17" known conflict
     known:
     StrCpy $UpgradeFrom $2
     IfFileExists "$INSTDIR\Uninstall.exe" 0 conflict
@@ -140,6 +159,7 @@ Function .onInit
     ${AndIf} $UpgradeFrom != "0.63.1-work.14"
     ${AndIf} $UpgradeFrom != "0.63.1-work.15"
     ${AndIf} $UpgradeFrom != "0.63.1-work.16"
+    ${AndIf} $UpgradeFrom != "0.63.1-work.17"
       StrCpy $5 "${LEGACY_ENTRY}"
       IfFileExists "$INSTDIR\${ENTRY}" conflict
     ${EndIf}
@@ -160,8 +180,7 @@ Function .onInit
 FunctionEnd
 
 Section "安装工作版"
-  !insertmacro SetScope
-  StrCpy $INSTDIR "${ROOT}"
+  Call CheckInstallTarget
   AllowSkipFiles off
   SetOverwrite on
   !insertmacro InstallFiles
@@ -177,7 +196,7 @@ Section "安装工作版"
   !insertmacro InstallLink "$1"
   !ifndef TRIAL
     WriteRegStr HKCU "${KEY}" "DisplayName" "${PRODUCT}"
-    WriteRegStr HKCU "${KEY}" "DisplayVersion" "0.63.1-work.16"
+    WriteRegStr HKCU "${KEY}" "DisplayVersion" "0.63.1-work.17"
     WriteRegStr HKCU "${KEY}" "Publisher" "saya-k"
     WriteRegStr HKCU "${KEY}" "InstallLocation" "$INSTDIR"
     WriteRegStr HKCU "${KEY}" "DisplayIcon" '"$2",0'
@@ -200,6 +219,7 @@ Section "安装工作版"
     ${AndIf} $UpgradeFrom != "0.63.1-work.14"
     ${AndIf} $UpgradeFrom != "0.63.1-work.15"
     ${AndIf} $UpgradeFrom != "0.63.1-work.16"
+    ${AndIf} $UpgradeFrom != "0.63.1-work.17"
       ; Preserve the value name (and Windows' StartupApproved state). Do not
       ; create a Run value when absent or rewrite a customized command.
       ReadRegStr $6 HKCU "${RUN_KEY}" "${LOGIN_NAME}"
@@ -231,6 +251,7 @@ Section "安装工作版"
     ${AndIf} $UpgradeFrom != "0.63.1-work.14"
     ${AndIf} $UpgradeFrom != "0.63.1-work.15"
     ${AndIf} $UpgradeFrom != "0.63.1-work.16"
+    ${AndIf} $UpgradeFrom != "0.63.1-work.17"
       !insertmacro RetireTransport
     ${EndIf}
   !endif

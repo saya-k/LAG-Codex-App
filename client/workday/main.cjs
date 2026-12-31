@@ -1,5 +1,6 @@
 'use strict';
-const {app,ipcMain,BrowserWindow,dialog,shell,net}=require('electron');
+const electron=require('electron');
+const {app,ipcMain,BrowserWindow,dialog,shell,net}=electron;
 const {systemFetch}=require('./update-network.cjs');
 const {pathToFileURL}=require('node:url');
 const {randomUUID}=require('node:crypto');
@@ -132,8 +133,14 @@ function attach(stats,widget,geometry){
     ipcMain.handle('workday:'+key,async(ev,value)=>{
       if(!fromWidget(ev))throw Error('unsupported sender');
       if(!whileLocked&&updates.locked())return false;
-      return fn(value);
+      return fn(value,ev);
     });
+  }
+  let stopCompany=()=>{};
+  if(process.platform==='win32'&&require('./company/setup.cjs').isEnterprise(app)){
+    const {installCompanyBridge}=require('./company-bridge.cjs');
+    const {connectElectronCompany}=require('./company/connector.cjs');
+    stopCompany=installCompanyBridge({electron,widget,action,connect:connectElectronCompany});
   }
   action('preferences',()=>preferences(),true);
   action('get-update',()=>updates.state(),true);
@@ -167,7 +174,7 @@ function attach(stats,widget,geometry){
     const adding=state==='off';
     const response=await dialog.showMessageBox(widget(),{type:'question',
       message:adding?'启用 Codex 详细工作记录？':'撤销工作版的 Codex 记录接入？',
-      detail:adding?'将向本机 Codex 用户目录添加一个记录技能，并备份、追加一段 AGENTS.md 规则。新对话可在本机登记目标、结果、验证和下一步。不会上传或发邮件。可在此处撤销。':
+      detail:adding?'将向本机 Codex 用户目录添加一个记录技能，并备份、追加一段 AGENTS.md 规则。新对话可在本机登记目标、结果、验证和下一步。此操作不会开启上报或发送邮件。可在此处撤销。已单独加入公司统计的设备会同步工作标题，请勿在标题中写入敏感信息。':
         '仅移除工作版添加的规则和技能，保留本机历史记录和其他规则。',
       buttons:[adding?'确认启用':'撤销接入','取消'],defaultId:1,cancelId:1});
     if(response.response!==0)return preferences();
@@ -221,7 +228,7 @@ function attach(stats,widget,geometry){
   });
   register('export',(date,revision)=>saveWord(report,desk.lookup(date,revision),options.read().folder));
   // The upstream quit handler exits synchronously. Flush our records first.
-  app.prependOnceListener('before-quit',()=>{stopped=true;clearInterval(timer);updates.stop();life.stop();records.close();});
+  app.prependOnceListener('before-quit',()=>{stopped=true;clearInterval(timer);stopCompany();updates.stop();life.stop();records.close();});
   function ready(_event,contents){
     contents.once('did-finish-load',()=>{
       if(widget()?.webContents!==contents)return;

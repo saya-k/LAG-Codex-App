@@ -9,3 +9,5 @@
 *.jsonl
 *.exe
 *.log
+/pack/LAG-Codex-*.json
+/pack/LAG-Codex-*.nsh

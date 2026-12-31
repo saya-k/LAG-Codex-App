@@ -8,6 +8,8 @@ hub 與 Electron 用戶端打包（`X.Y.Z-corp.N`）的功能異動，新的在�
 
 ## 未發行
 
+- Windows 統一用戶端 work.17 候選版預設在本機記錄工作，需主動申請並經管理員核准才同步公司用量與標題。新增[隱私權政策](docs/workday-privacy.zh-TW.md)及 [Code signing policy 草案](docs/workday-signing.zh-TW.md)；尚未提交 SignPath 申請，未獲簽。
+
 - [LAG Codex 工作版 work.16](docs/workday.zh-TW.md) 在 Windows 標準安裝版加入自動啟動與退出。開啟「跟随 Codex」後，工作版會透過目前使用者的排程工作隨 Microsoft Store 版 Codex 啟動，關閉最後一個視窗後正常退出；最小化不會退出。
 
 - [LAG Codex 工作版 work.15](docs/workday.zh-TW.md) 改從公開倉庫 LAG-Codex-App 檢查、下載與驗證更新，保留原有簽章信任與安裝識別。work.14 及以前版本須先手動升級一次；Mac 建置改用公開倉庫的固定圖示來源。

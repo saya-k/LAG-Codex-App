@@ -1,6 +1,6 @@
 'use strict';
 
-// Workday is a single, local Codex dashboard. Patch the staged Electron
+// Workday has a single Codex dashboard. Patch the staged Electron
 // sources only, after the normal workday overlay and the icon overlay.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -45,6 +45,9 @@ function settingsHtml(source) {
   const value = (id,label) => '<div class="settings-item">'+title(label)+'<span class="settings-item-value" id="'+id+'">—</span></div>';
   const button = (id,label) => '<button class="wd-setting-button" type="button" id="'+id+'">'+label+'</button>';
   const afterData = '<div class="settings-group settings-collapsible-group settings-limits-group">';
+  const footerSlot = '<span id="footerActionSlot">';
+  s = edit(s, footerSlot, '<button id="wdCompanyBadge" type="button" aria-controls="wdCompany" hidden>'+
+    '<span class="wd-company-prefix">公司 · </span><span id="wdCompanyBadgeText"></span></button>\n        '+footerSlot);
   s = edit(s, afterData, `<div class="settings-group settings-collapsible-group">
           <button class="settings-section-toggle" type="button" data-settings-section="updates" aria-expanded="false" aria-controls="updatesSettingsDetails">
             <span class="settings-section-heading"><span class="settings-section-icon settings-section-icon-sync" aria-hidden="true"></span><span>更新</span></span>
@@ -73,6 +76,33 @@ function settingsHtml(source) {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+        <div id="wdCompanyRow" class="settings-group">
+          <div class="settings-section-heading wd-company-heading">公司接入（可选）</div>
+          <div id="wdCompany">
+            <span id="companySettingsSummary" role="status" tabindex="-1">正在读取上报状态…</span>
+            <div id="wdOptIn" hidden>
+              <p>个人使用无需申请。仅限获授权的工作设备。审批后同步用量、设备与用户名、项目和标题给公司，请勿在标题中写入敏感信息。</p>
+              <button class="wd-setting-button" type="button" id="wdRequestReview">了解并申请接入</button>
+            </div>
+            <div id="wdCompanyWaiting" hidden>
+              <span id="wdCompanyDeviceRef"></span>
+              <span>申请时向 stats.yzclab.cn 发送设备名、随机标识和申请凭据。请与管理员核对设备标识。</span>
+              <span>管理员批准后才会自动上报用量、项目名、对话标题和工作标题。退出后不再自动申请。</span>
+            </div>
+            <div id="wdCompanyControls" hidden>
+              <span id="wdCompanyLast"></span>
+              <span id="wdCompanyScope"></span>
+              <span>从管理员批准后首次接入当天起（含当天），每 5 分钟上报，按北京时间回补最近 30 天内的记录，含接入当天较早的记录。不上传正文、文件或密码。</span>
+              <span>可随时暂停或退出。恢复后会补报，退出后不再自动申请。</span>
+            </div>
+            <div id="wdCompanyActions" class="wd-company-actions" hidden>
+              ${button('wdCompanyPause','暂停上报')}
+              ${button('wdCompanyDisconnect','退出公司上报')}
+            </div>
+            <span id="wdCompanyNote" role="status" aria-live="polite"></span>
+            <button class="wd-setting-button" id="wdCompanyRetry" type="button" hidden>重新读取状态</button>
           </div>
         </div>
         ${afterData}`);
@@ -139,6 +169,7 @@ function localPreferences(document, isSettingsPanelOpen, els, resetAppearance) {
     details.append(...items.map(get));
     sections.append(group);
   }
+  sections.append(get('wdCompanyRow'));
   for (const id of ['windowBehaviorInput','keepAboveTaskbarInput']) {
     get('wdWindow').append(get(id).closest('.settings-item'));
   }
@@ -170,7 +201,7 @@ function settingsRenderer(source) {
     "const SETTINGS_SECTION_IDS = ['general', 'main', 'window', 'appearance', 'workday', 'updates'", '];');
   s = edit(s, "  details?.classList.toggle('hidden', !open);\n  group?.classList.toggle('expanded', open);",
     "  details?.classList.toggle('hidden', !open);\n  details?.toggleAttribute('inert', !open);\n  group?.classList.toggle('expanded', open);");
-  // The final section reveals its action row rather than pinning its header.
+  // Reveal update actions instead of pinning the section header.
   s = edit(s, 'function shouldAnchorSettingsScroll(section, expanding) {',
     "function shouldAnchorSettingsScroll(section, expanding) {\n  if (section === 'updates') return false;");
   s = edit(s, 'function settingsSectionSummary(section) {', [

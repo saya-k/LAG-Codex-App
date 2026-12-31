@@ -8,7 +8,7 @@
 <p align="center">
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-176BCC?style=flat-square">
   <img alt="macOS Universal" src="https://img.shields.io/badge/macOS-Universal-293549?style=flat-square">
-  <img alt="Local only" src="https://img.shields.io/badge/Data-Local%20only-008B76?style=flat-square">
+  <img alt="Local by default" src="https://img.shields.io/badge/Data-Local%20by%20default-008B76?style=flat-square">
   <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-4354B9?style=flat-square">
 </p>
 
@@ -41,6 +41,8 @@
 
 > **目前提供公開測試版。** Windows 包未簽署；Mac 包為臨時簽署，尚未經 Apple 公證或 Mac 實機安裝驗證。請先核對[發布頁的 SHA256](https://github.com/saya-k/LAG-Codex-App/releases/latest)。若公司裝置限制安裝，請交由管理員審核。
 
+> **Windows 統一用戶端 work.17（候選版，尚未發行）**：預設只在本機記錄工作。主動申請公司接入且經管理員核准後，才會同步用量與標題。更新檢查另行連線。尚未取得 SignPath Foundation 核准或簽章。詳見[隱私權政策](docs/workday-privacy.zh-TW.md)與 [Code signing policy](docs/workday-signing.zh-TW.md)。
+
 ## 在浮窗裡看什麼？
 
 | 位置 | 可以查看或操作 |
@@ -59,7 +61,7 @@
 
 **Windows 標準安裝版（work.16 起）**：先開啟一次 LAG Codex。在「设置 → 常规」開啟「跟随 Codex」後，啟動 Microsoft Store 版 Codex 時會自動開啟 LAG Codex，關閉最後一個 Codex 視窗約 4–6 秒後退出。最小化不會退出。若只想隨 Codex 啟動，可另行關閉「登录时启动」。[查看排程、例外情況與 Mac 行為](docs/workday.zh-TW.md)
 
-全新設定預設請求登入啟動、跟隨 Codex、關閉收至系統匣或選單列。可在「常规」調整。工作版不寄送郵件，也不將工作記錄上傳到 GitHub 或團隊伺服器。
+全新設定預設請求登入啟動、跟隨 Codex、關閉收至系統匣或選單列。可在「常规」調整。工作版不寄送郵件，也不將工作記錄上傳到 GitHub。
 
 ## 更新提醒
 
